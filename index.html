@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Carrito - Detección de Sueño</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- TensorFlow.js -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest"></script>
+    <!-- Teachable Machine Image Model -->
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Juego de Carrito - Detección de Sueño</h1>
+            <p>Mantén tus ojos abiertos mientras conduces</p>
+        </div>
+
+        <div class="game-area">
+            <div class="camera-section">
+                <h3>Cámara</h3>
+                <video id="webcam" autoplay playsinline></video>
+                <div id="label-container"></div>
+                <button id="start-camera" class="btn">Iniciar Cámara</button>
+                <button id="change-model" class="btn" style="margin-top: 10px; background: #95a5a6; display: none;">Cambiar Modelo</button>
+            </div>
+
+            <div class="canvas-section">
+                <canvas id="gameCanvas"></canvas>
+                <div id="warning-overlay" class="warning-overlay hidden">
+                    <div class="warning-content">
+                        <div class="warning-icon">⚠️</div>
+                        <h2>¡ADVERTENCIA!</h2>
+                        <p>Abra los ojos o tome un descanso en algún lugar seguro</p>
+                    </div>
+                </div>
+                <div class="game-info">
+                    <div class="info-item">
+                        <span>Velocidad:</span>
+                        <span id="speed">0 km/h</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Distancia:</span>
+                        <span id="distance">0 m</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Estado:</span>
+                        <span id="status">Esperando...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Instrucciones:</h3>
+            <ul>
+                <li>1. Haz clic en "Iniciar Cámara" para comenzar</li>
+                <li>2. Permite el acceso a la cámara cuando el navegador lo solicite</li>
+                <li>3. El modelo de detección se cargará automáticamente</li>
+                <li>4. <strong>¡El auto avanza automáticamente cuando tienes los ojos abiertos!</strong></li>
+                <li>5. Usa <strong>Flechas izquierda/derecha</strong> o <strong>A/D</strong> para mover el carrito lateralmente</li>
+                <li>6. Mantén tus ojos abiertos - el auto acelerará automáticamente</li>
+                <li>7. Si cierras los ojos, el auto se detendrá y sonará una advertencia</li>
+                <li>8. ¡Esquiva los otros autos usando las flechas izquierda/derecha o A/D!</li>
+                <li>9. Si chocas con otro auto, el juego terminará</li>
+            </ul>
+            <p style="margin-top: 15px; padding: 10px; background: #d4edda; border-radius: 5px; color: #155724;">
+                <strong>✓ Modelo configurado:</strong> El juego utiliza el modelo predeterminado de Teachable Machine. Si necesitas usar otro modelo, haz clic en "Cambiar Modelo" después de iniciar la cámara.
+            </p>
+            <p style="margin-top: 10px; padding: 10px; background: #e7f3ff; border-radius: 5px; color: #004085;">
+                <strong>💡 Si hay problemas:</strong> Asegúrate de que el modelo esté compartido públicamente en Teachable Machine. Abre la consola del navegador (F12) para ver detalles del error.
+            </p>
+            <p style="margin-top: 10px; padding: 10px; background: #fff3cd; border-radius: 5px; color: #856404;">
+                <strong>📷 Permisos de cámara:</strong> Cuando hagas clic en "Iniciar Cámara", el navegador te pedirá permiso para acceder a tu cámara. Asegúrate de hacer clic en "Permitir" o "Allow" para que el juego funcione correctamente.
+            </p>
+        </div>
+    </div>
+
+    <script src="camera.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
+
